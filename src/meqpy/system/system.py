@@ -454,7 +454,7 @@ class System:
         if callable(self._lineshape):
             W_charging = evaluate_lineshape(self._lineshape, energy_arg)
         else:
-             # voltage dependend transition probability for charging
+            # voltage dependend transition probability for charging
             W_charging = lineshape_integral(self._lineshape, energy_arg, self.hwhm)
 
         # assert only charging transitions with dQ == +1 or -1 are non-zero
