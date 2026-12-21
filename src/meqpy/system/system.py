@@ -448,11 +448,12 @@ class System:
         # offset voltages by energies of ion resonances --> shape (M,N,N)
         energy_arg = -self.dE[None, ...] - self.dQ[None, ...] * bias[:, None, None]
 
+        # apply reorganization shift
+        energy_arg += -self.reorg_shift
+
         if callable(self._lineshape):
             W_charging = evaluate_lineshape(self._lineshape, energy_arg)
         else:
-            energy_arg += -self.reorg_shift
-
             # voltage dependend transition probability for charging
             W_charging = lineshape_integral(self._lineshape, energy_arg, self.hwhm)
 
